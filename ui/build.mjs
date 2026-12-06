@@ -82,6 +82,7 @@ const css = `
   .dp-dock { margin-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; position: relative; }
   .dp-pills { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
   .dp-pill {
+    display: inline-flex; align-items: center; gap: 5px;
     border: 1px solid transparent; background: transparent;
     color: var(--color-text-secondary, #94a3b8); font-size: 12px; font-weight: 500;
     padding: 5px 11px; border-radius: 999px; cursor: pointer; transition: all 140ms ease;
@@ -126,7 +127,7 @@ const css = `
   }
   .dp-detail .dp-popover { left: auto; right: 0; bottom: auto; top: calc(100% + 8px); width: min(360px, 88vw); }
   .dp-pop-head { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 600; margin-bottom: 8px; }
-  .dp-icon-close { border: 0; background: transparent; color: inherit; cursor: pointer; font-size: 12px; }
+  .dp-icon-close { border: 0; background: transparent; color: inherit; cursor: pointer; display: inline-flex; align-items: center; padding: 2px; }
   .dp-retry-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 6px; margin-bottom: 8px; }
   .dp-retry-tile {
     text-align: left; padding: 8px; border-radius: 9px; cursor: pointer;
@@ -199,6 +200,7 @@ const css = `
   .dp-anno-head { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 600; color: #a9c5ff; }
   .dp-chips { display: flex; flex-wrap: wrap; gap: 5px; }
   .dp-chip {
+    display: inline-flex; align-items: center; gap: 4px;
     border: 1px solid var(--color-border-primary, rgba(148,163,184,0.22));
     background: var(--color-background-primary, #10141e); color: var(--color-text-secondary, #cbd5e1);
     border-radius: 999px; padding: 4px 9px; font-size: 11.5px; cursor: pointer;

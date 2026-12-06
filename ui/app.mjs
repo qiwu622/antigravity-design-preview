@@ -4,6 +4,32 @@ import {
   applyHostStyleVariables
 } from "@modelcontextprotocol/ext-apps";
 
+function svgIcon(name, size = 13, filled = false) {
+  const attrs = `width="${size}" height="${size}" viewBox="0 0 24 24" fill="${filled ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;flex-shrink:0;vertical-align:middle" aria-hidden="true"`;
+  if (name === "pin") {
+    return `<svg ${attrs}><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>`;
+  }
+  if (name === "crosshair") {
+    return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;flex-shrink:0;vertical-align:middle" aria-hidden="true"><circle cx="12" cy="12" r="7"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/></svg>`;
+  }
+  if (name === "refresh") {
+    return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;flex-shrink:0;vertical-align:middle" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>`;
+  }
+  if (name === "expand") {
+    return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;flex-shrink:0;vertical-align:middle" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>`;
+  }
+  if (name === "close") {
+    return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;flex-shrink:0;vertical-align:middle" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
+  }
+  if (name === "check") {
+    return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;flex-shrink:0;vertical-align:middle" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`;
+  }
+  if (name === "code") {
+    return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;flex-shrink:0;vertical-align:middle" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`;
+  }
+  return "";
+}
+
 const QUICK_CHIPS = [
   { id: "palette", label: "配色更高级", prompt: "整体配色调整得更克制高级，增强主次层次对比" },
   { id: "cta", label: "主按钮更突出", prompt: "把核心主操作按钮做得更醒目，强化视觉引导与悬停反馈" },
@@ -310,7 +336,7 @@ function renderRetryPopoverHtml() {
     <div class="dp-popover" data-popover="1">
       <div class="dp-pop-head">
         <span>${escapeHtml(title)}</span>
-        <button type="button" class="dp-icon-close" data-action="close-retry">✕</button>
+        <button type="button" class="dp-icon-close" data-action="close-retry" aria-label="关闭">${svgIcon("close", 13)}</button>
       </div>
       <div class="dp-retry-grid">
         ${RETRY_DIRS.map((d) => `
@@ -361,8 +387,8 @@ function render() {
                     <div class="dp-center-hover">
                       <span class="dp-peek-pill">${escapeHtml(v.title)}</span>
                       <div class="dp-hover-btns">
-                        <button type="button" class="dp-btn ${state.pinnedKeys.has(variantKey(v)) ? "dp-btn-pinned" : ""}" data-action="toggle-pin" data-idx="${idx}">${state.pinnedKeys.has(variantKey(v)) ? "📌 已保留" : "📌 保留"}</button>
-                        <button type="button" class="dp-btn" data-action="open-annotate" data-idx="${idx}">✦ 批注</button>
+                        <button type="button" class="dp-btn ${state.pinnedKeys.has(variantKey(v)) ? "dp-btn-pinned" : ""}" data-action="toggle-pin" data-idx="${idx}">${svgIcon("pin", 12, state.pinnedKeys.has(variantKey(v)))}<span>${state.pinnedKeys.has(variantKey(v)) ? "已保留" : "保留"}</span></button>
+                        <button type="button" class="dp-btn" data-action="open-annotate" data-idx="${idx}">${svgIcon("crosshair", 12)}<span>批注</span></button>
                         <button type="button" class="dp-btn dp-btn-primary" data-action="quick-use" data-idx="${idx}">选用</button>
                       </div>
                     </div>
@@ -376,13 +402,13 @@ function render() {
           <div class="dp-pills">
             ${state.variants.map((v, idx) => {
               const pinned = state.pinnedKeys.has(variantKey(v));
-              return `<button type="button" class="dp-pill ${idx === state.activeIdx ? "is-active" : ""} ${pinned ? "is-pinned" : ""}" data-action="select-slide" data-idx="${idx}">${pinned ? "📌 " : ""}${escapeHtml(v.title)}</button>`;
+              return `<button type="button" class="dp-pill ${idx === state.activeIdx ? "is-active" : ""} ${pinned ? "is-pinned" : ""}" data-action="select-slide" data-idx="${idx}">${pinned ? svgIcon("pin", 11, true) : ""}<span>${escapeHtml(v.title)}</span></button>`;
             }).join("")}
           </div>
           <div class="dp-actions">
-            <button type="button" class="dp-btn dp-btn-ghost ${state.pinnedKeys.has(variantKey(active)) ? "dp-btn-pinned" : ""}" data-action="toggle-pin" data-idx="${state.activeIdx}">${state.pinnedKeys.has(variantKey(active)) ? "📌 已保留" : "📌 保留此方案"}</button>
-            <button type="button" class="dp-btn dp-btn-ghost" data-action="toggle-retry">${getKeptVariants().length > 0 ? `↻ 刷新其余 (${Math.max(0, Math.max(3, state.variants.length) - getKeptVariants().length)})` : "↻ 换风格"}</button>
-            <button type="button" class="dp-btn dp-btn-ghost" data-action="open-detail" data-idx="${state.activeIdx}">⤢ 放大批注</button>
+            <button type="button" class="dp-btn dp-btn-ghost ${state.pinnedKeys.has(variantKey(active)) ? "dp-btn-pinned" : ""}" data-action="toggle-pin" data-idx="${state.activeIdx}">${svgIcon("pin", 12, state.pinnedKeys.has(variantKey(active)))}<span>${state.pinnedKeys.has(variantKey(active)) ? "已保留" : "保留此方案"}</span></button>
+            <button type="button" class="dp-btn dp-btn-ghost" data-action="toggle-retry">${svgIcon("refresh", 12)}<span>${getKeptVariants().length > 0 ? `刷新其余 (${Math.max(0, Math.max(3, state.variants.length) - getKeptVariants().length)})` : "换风格"}</span></button>
+            <button type="button" class="dp-btn dp-btn-ghost" data-action="open-detail" data-idx="${state.activeIdx}">${svgIcon("expand", 12)}<span>放大批注</span></button>
           </div>
           ${renderRetryPopoverHtml()}
         </div>
@@ -414,9 +440,9 @@ function render() {
               <button type="button" class="dp-seg-btn ${state.device === id ? "is-active" : ""}" data-action="set-device" data-device="${id}">${label}</button>
             `).join("")}
           </div>
-          <button type="button" class="dp-btn ${state.pickMode ? "dp-btn-primary" : ""}" data-action="toggle-pick">${state.pickMode ? "✦ 批注中（点击元素）" : "✦ 点选元素批注"}</button>
-          <button type="button" class="dp-btn ${state.viewSource ? "dp-btn-accent" : ""}" data-action="toggle-source">${state.viewSource ? "返回预览" : "</> 源码"}</button>
-          <button type="button" class="dp-btn dp-btn-accent" data-action="toggle-retry">↻ 换风格</button>
+          <button type="button" class="dp-btn ${state.pickMode ? "dp-btn-primary" : ""}" data-action="toggle-pick">${svgIcon("crosshair", 12)}<span>${state.pickMode ? "批注中（点击元素）" : "点选元素批注"}</span></button>
+          <button type="button" class="dp-btn ${state.viewSource ? "dp-btn-accent" : ""}" data-action="toggle-source">${state.viewSource ? "返回预览" : `${svgIcon("code", 12)}<span>源码</span>`}</button>
+          <button type="button" class="dp-btn dp-btn-accent" data-action="toggle-retry">${svgIcon("refresh", 12)}<span>换风格</span></button>
           <button type="button" class="dp-btn" data-action="back-carousel">收起</button>
           ${renderRetryPopoverHtml()}
         </div>
@@ -456,12 +482,12 @@ function render() {
                 ${state.annotations.length ? `<button type="button" class="dp-link-btn" data-action="clear-annos">清空</button>` : ""}
               </div>
               ${state.annotations.length === 0 ? `
-                <div class="dp-hint-box">${state.pickMode ? "已开启批注模式：直接点击左侧预览页中的按钮、标题或区块即可精准定位批注。" : "点击上方「✦ 点选元素批注」，可在预览页上直接点选想修改的元素。"}</div>
+                <div class="dp-hint-box">${state.pickMode ? "已开启批注模式：直接点击左侧预览页中的按钮、标题或区块即可精准定位批注。" : "点击上方「点选元素批注」，可在预览页上直接点选想修改的元素。"}</div>
               ` : state.annotations.map((a, idx) => `
                 <div class="dp-anno-card">
                   <div class="dp-anno-head">
                     <span>#${idx + 1} ${escapeHtml(a.label)}</span>
-                    <button type="button" class="dp-icon-close" data-action="del-anno" data-id="${a.id}">✕</button>
+                    <button type="button" class="dp-icon-close" data-action="del-anno" data-id="${a.id}" aria-label="删除批注">${svgIcon("close", 12)}</button>
                   </div>
                   <input class="dp-input dp-anno-input" data-anno-id="${a.id}" value="${escapeHtml(a.note)}" placeholder="写下修改意见，如：放高一点、改成渐变金" />
                 </div>
@@ -473,7 +499,7 @@ function render() {
               <div class="dp-chips">
                 ${QUICK_CHIPS.map((c) => `
                   <button type="button" class="dp-chip ${state.selectedChips.has(c.id) ? "is-selected" : ""}" data-action="toggle-chip" data-chip="${c.id}">
-                    ${state.selectedChips.has(c.id) ? "✓ " : "+ "}${escapeHtml(c.label)}
+                    ${state.selectedChips.has(c.id) ? svgIcon("check", 11) : "+ "}<span>${escapeHtml(c.label)}</span>
                   </button>
                 `).join("")}
               </div>
