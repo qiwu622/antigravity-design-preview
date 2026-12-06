@@ -1,0 +1,16 @@
+{
+  "name": "design-preview",
+  "displayName": "设计预览画廊 (Design Preview)",
+  "version": "1.0.0",
+  "description": "设计预览模式：先不改项目代码，为同一需求生成多套视觉风格迥异的自包含界面方案，通过内联左右悬浮画廊预览、点选元素批注、保留单选局部刷新或一键换风格重来，确认后再实施到项目中。",
+  "homepage": "https://github.com/qiwu622/antigravity-design-preview#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qiwu622/antigravity-design-preview.git"
+  },
+  "suggestedPrompts": [
+    "进入设计预览模式，为我的咖啡店首页出 3 套不同风格的设计方案",
+    "用设计预览画廊帮我对比 3 套深色极简风格的 SaaS 仪表盘方案",
+    "先出 3 套不同风格的登录页预览，我选好并批注后再改项目代码"
+  ]
+}
