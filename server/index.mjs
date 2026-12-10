@@ -128,8 +128,26 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
 
   if (name === "show_design_previews") {
     const variants = sanitizeVariants(args.variants);
+    const brief = typeof args.brief === "string" ? args.brief.trim() : "";
+    if (variants.length === 0) {
+      return {
+        isError: true,
+        content: [
+          {
+            type: "text",
+            text: "未收到有效的 HTML 预览方案（variants 需为包含非空 html 字段的对象数组）。"
+          }
+        ],
+        structuredContent: {
+          invalid: true,
+          brief,
+          updatedAt: new Date().toISOString(),
+          variants: []
+        }
+      };
+    }
     const payload = {
-      brief: typeof args.brief === "string" ? args.brief.trim() : "",
+      brief,
       updatedAt: new Date().toISOString(),
       variants
     };
@@ -139,9 +157,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
       content: [
         {
           type: "text",
-          text: variants.length > 0
-            ? `已渲染 ${variants.length} 套设计预览方案：${titles}。等待用户在预览画廊中切换对比、批注或选用。`
-            : "未收到有效的 HTML 预览方案。"
+          text: `已渲染 ${variants.length} 套设计预览方案：${titles}。等待用户在预览画廊中切换对比、批注或选用。`
         }
       ],
       structuredContent: payload

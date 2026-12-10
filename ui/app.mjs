@@ -65,7 +65,9 @@ const state = {
   extra: "",
   toast: "",
   canMessage: true,
-  canContext: true
+  canContext: true,
+  hasToolEvent: false,
+  invalid: false
 };
 
 const app = new App({ name: "design-preview", version: "1.0.0" }, {});
@@ -357,6 +359,15 @@ function renderRetryPopoverHtml() {
 function render() {
   const root = document.getElementById("root");
   if (!root) return;
+
+  if (state.invalid) {
+    root.innerHTML = `
+      <div class="dp-empty" style="padding:10px 14px">
+        <div class="dp-empty-desc">本次调用未包含有效预览方案，已跳过重复加载。</div>
+      </div>
+    `;
+    return;
+  }
 
   if (!state.variants.length) {
     root.innerHTML = `
@@ -654,9 +665,26 @@ window.addEventListener("resize", () => {
 });
 
 function applyPayload(payload) {
-  if (!payload || !Array.isArray(payload.variants)) return;
+  if (!payload) return;
+  if (payload.invalid) {
+    state.invalid = true;
+    state.variants = [];
+    render();
+    return;
+  }
+  if (!Array.isArray(payload.variants)) return;
+  const valid = payload.variants.filter((v) => v && typeof v.html === "string" && v.html.trim().length > 0);
+  if (valid.length === 0) {
+    if (state.hasToolEvent) {
+      state.invalid = true;
+      state.variants = [];
+      render();
+    }
+    return;
+  }
+  state.invalid = false;
   state.brief = payload.brief || "";
-  state.variants = payload.variants;
+  state.variants = valid;
   state.activeIdx = 0;
   state.annotations = [];
   state.selectedChips.clear();
@@ -665,12 +693,27 @@ function applyPayload(payload) {
 }
 
 app.ontoolinput = ({ arguments: args }) => {
-  if (args && Array.isArray(args.variants) && args.variants.length > 0) {
-    applyPayload(args);
+  state.hasToolEvent = true;
+  if (args && Array.isArray(args.variants)) {
+    const valid = args.variants.filter((v) => v && typeof v.html === "string" && v.html.trim().length > 0);
+    if (valid.length > 0) {
+      applyPayload({ ...args, variants: valid });
+    } else {
+      state.invalid = true;
+      state.variants = [];
+      render();
+    }
   }
 };
 
 app.ontoolresult = (result) => {
+  state.hasToolEvent = true;
+  if (result?.isError || result?.structuredContent?.invalid) {
+    state.invalid = true;
+    state.variants = [];
+    render();
+    return;
+  }
   if (result?.structuredContent) {
     applyPayload(result.structuredContent);
   }
@@ -691,9 +734,9 @@ async function boot() {
     const caps = app.getHostCapabilities() || {};
     state.canMessage = caps.message !== false;
     state.canContext = caps.updateModelContext !== false;
-    if (state.variants.length === 0) {
+    if (!state.hasToolEvent && !state.invalid && state.variants.length === 0) {
       const latest = await app.callServerTool({ name: "get_latest_previews", arguments: {} });
-      if (latest?.structuredContent?.variants?.length) {
+      if (!state.hasToolEvent && !state.invalid && state.variants.length === 0 && latest?.structuredContent?.variants?.length) {
         applyPayload(latest.structuredContent);
       }
     }
